@@ -4,6 +4,8 @@
 
 [Reproduce the fixed-cost example in your browser](https://a2a-crucible.xyz/llm-switch-cost/?utm_source=github&utm_medium=referral&utm_campaign=llm-switch-225&utm_content=readme) · [Inspect all 28 triage scenarios](sensitivity.csv) · [Check the upstream rows](https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml#L1715-L1775)
 
+![Two possible pairings of the same 225 tasks show three or thirty newly failed cases](pairings.png)
+
 ## Run it locally
 
 Python 3.9+ with the standard library. The calculations and tests work offline. No model requests, API keys or telemetry.
