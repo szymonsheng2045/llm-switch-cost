@@ -1,0 +1,61 @@
+# How many regressions can three fewer passes hide?
+
+**Between 3 and 30** on two archived Aider runs. Moving from high to medium reasoning effort saved $11.3899 in run costs over 225 tasks. Whether that covers the extra work depends on what you pay to fix a failure and what it costs to investigate a *new* failure.
+
+[Reproduce the fixed-cost example in your browser](https://a2a-crucible.xyz/llm-switch-cost/?utm_source=github&utm_medium=referral&utm_campaign=llm-switch-225&utm_content=readme) · [Inspect all 28 triage scenarios](sensitivity.csv) · [Check the upstream rows](https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml#L1715-L1775)
+
+## Run it locally
+
+Python 3.9+ with the standard library. The calculations and tests work offline. No model requests, API keys or telemetry.
+
+```sh
+git clone https://github.com/szymonsheng2045/llm-switch-cost.git
+cd llm-switch-cost
+python3 switch_cost.py
+python3 switch_cost.py --fix 2 --extra 0.50
+python3 switch_cost.py --fix 2 --extra 0.50 --csv > my-scenarios.csv
+python3 -m unittest
+```
+
+Use your own aggregate results with `--runs TASKS OLD_PASSES NEW_PASSES OLD_USD NEW_USD`. Count unique tasks, use the same tests and grading rules, and include retries and tool charges in the run totals. Avoid counting labor twice.
+
+```sh
+python3 switch_cost.py --runs 100 95 95 10 6 --fix 1
+```
+
+Both runs passed 95 tests. Anywhere from zero to five old successes could have broken. The $4 savings hold if each failure costs the same to fix and new failures carry no additional cost.
+
+## What the published scores tell us
+
+| GPT-5 reasoning effort | Date | Passed in up to two tries | Reported run cost | With $5 per fix |
+|---|---|---:|---:|---:|
+| High | 2025-08-23 | 198/225 | $29.0829 | $164.0829 |
+| Medium | 2025-08-25 | 195/225 | $17.6930 | $167.6930 |
+
+Source: [Aider Polyglot](https://aider.chat/docs/leaderboards/), benchmark commit `32faf82`, diff format. These historical totals do not establish current pricing, reliability or the identity of failed exercises. The calculations assume identical tasks across runs. The two rows alone cannot establish task identity.
+
+To check the inputs, run `python3 verify_source.py`. This optional step fetches the pinned public leaderboard from GitHub. For an offline check, pass the local YAML path as an argument. The reader supports just the pinned record format.
+
+Let **A** and **B** be the old and new pass counts over **N** tasks. An old pass that becomes a failure is a regression, **R**. A previous failure that now passes is a recovery, **G**.
+
+```text
+max(0, A − B) ≤ R ≤ min(A, N − B)
+G = R + B − A
+both passed = A − R
+both failed = N − B − R
+```
+
+At the low end, all 27 old failures persist. At the high end, all 27 recover and 30 previously working cases fail. Every integer in between gives a valid table. These are possible counts, without probabilities.
+
+## Two distinct costs
+
+1. **Repair** costs the same for every remaining failure in either run. Switching saves $11.3899 − 3 × repair. At $3.796633… per repair the savings disappear. At $5 the candidate costs $3.6101 more.
+2. **Triage** is an optional, additional one-time cost of investigating each regression. If repair is $2 and triage is $0.50, switching saves $5.3899 − $0.50 × R. It saves $0.3899 at 10 regressions and costs $0.1101 extra at 11.
+
+![Savings turn negative at 11 regressions under the hypothetical triage assumptions](triage.svg)
+
+The interactive study covers the first calculation. The CLI adds triage. Both use hypothetical labor costs. Neither estimates the probability of any pairing. Repeated runs and paired task IDs matter if the decision is close. Review critical failures separately, even when the arithmetic favors switching.
+
+## Reuse
+
+The original scripts, documentation and chart are available under the [MIT license](LICENSE). Aider maintains the upstream benchmark. No benchmark tasks, answers or full dataset are bundled. This independent analysis is maintained by A2A Crucible. AI tools assisted with the code and writing. The linked interactive study uses campaign labels, and the scripts send no usage data.
