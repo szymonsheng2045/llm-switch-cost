@@ -6,6 +6,14 @@
 
 ![Two possible pairings of the same 225 tasks show three or thirty newly failed cases](pairings.png)
 
+## Would you ship the cheaper model?
+
+Try [a blind review of 12 fictional support tickets](https://a2a-crucible.xyz/?utm_source=github&utm_medium=referral&utm_campaign=llm-review-12&utm_content=readme#trial). Choose **Try a real run**. On ticket 2, check who is supposed to send the receipt. Both answers kept the email address. Would you send either reply to a customer?
+
+For your own test, paste one sanitized task and two answers. Local review is free and needs no sign-in or API key. The optional $19 allocation report uses your costs and pass/fail decisions. Cloud calls are separate and can use your provider credits.
+
+If you maintain an LLM workflow, [open an issue](https://github.com/szymonsheng2045/llm-switch-cost/issues/new) with the failure category you’d block on and the decision you expected. Please leave out real prompts, outputs, keys and customer details.
+
 ## Run it locally
 
 Python 3.9+ with the standard library. The calculations and tests work offline. No model requests, API keys or telemetry.
