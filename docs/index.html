@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM switch costs · Explore all 28 possible regression counts</title>
+<meta name="description" content="Change the overlap between two Aider runs on 225 tasks. See where extra triage flips the sign of a model switch without changing either pass count.">
+<link rel="canonical" href="https://szymonsheng2045.github.io/llm-switch-cost/">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13293c;background:#fafbf8;font:17px/1.6 system-ui,sans-serif}main{width:min(850px,92%);margin:auto;padding-bottom:48px}nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;border-bottom:1px solid #ccd8d4;padding:20px 0}nav b,small{font:600 13px ui-monospace,monospace;letter-spacing:.5px}a{color:#095f59;text-underline-offset:3px;text-decoration-thickness:1px}h1,h2{letter-spacing:-.035em;line-height:1.12;margin:1em 0 .45em}h1{font-size:clamp(32px,6vw,54px);max-width:770px}h2{margin-top:1.65em;font-size:28px}p{max-width:72ch;margin:12px 0}aside{background:#0c3939;color:#fff;border-radius:16px;padding:clamp(16px,4vw,30px);margin:28px 0 12px}aside small{color:#bceacf}button{color:#e7f6ee;font:inherit;font-size:15px;border:1px solid #84aca7;background:transparent;padding:9px 13px;cursor:pointer;border-radius:7px}button[aria-pressed=true]{background:#bbf2d2;color:#123d39;border-color:#bbf2d2}button:focus-visible,button:hover{outline:2px solid #fff;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}output{display:block;font-size:18px}output strong{display:block;font-size:26px;line-height:1.35;margin:20px 0 6px}table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}th,td{padding:12px 8px;border-bottom:1px solid #d0ddd7;vertical-align:top}th:first-child,td:first-child{padding-left:0}code{font-size:15px;background:#e5efec;overflow-wrap:anywhere}footer{border-top:1px solid #ccd8d4;border-bottom:0;margin-top:40px}.sub{color:#425a62;font-size:15px}.cta{display:inline-block;font-weight:650;margin-right:18px}li{margin:.55em 0}@media(max-width:480px){table{font-size:14px}td,th{padding:9px 4px}body{font-size:16px}}
+input{width:100%;accent-color:#bbf2d2} summary{cursor:pointer;padding:.7em 0;font-weight:650}details{border-bottom:1px solid #ccd8d4}main{overflow-wrap:anywhere}output{font-variant-numeric:tabular-nums} </style></head>
+<body><main>
+<nav><b>llm-switch-cost / Python 3.9+</b><a href="https://github.com/szymonsheng2045/llm-switch-cost">Source on GitHub ↗</a></nav>
+
+<h1>Three fewer passes. How many new failures?</h1>
+<p>Between <b>3 and 30</b>. On the same 225 tasks, the first run passed 198 and the second passed 195. The totals leave 28 possible counts of newly failed tasks. We can calculate the cost of each scenario even though the totals cannot tell us which one happened.</p>
+<aside><small>01 / FIXED TOTALS · HYPOTHETICAL OVERLAP</small>
+<p><label for="loss">Tasks that went from pass to fail</label></p>
+<input type="range" min="3" max="30" id="loss" value="10">
+<div class="row"><button>3</button><button>10</button><button>11</button><button>30</button></div>
+<output for="loss" aria-live="polite"><strong id="net">Save $0.3899</strong><span id="detail">10 new failures · 7 recoveries · 188 passed twice · 20 failed twice</span></output></aside>
+<p class="sub">Move from 10 to 11. One extra investigation turns a small saving into a loss, even though the total number of passes stays the same.</p>
+<h2>Why does the sign flip?</h2>
+<p>In the <a href="https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml#L1715-L1775">archived Aider results</a>, changing reasoning effort from high to medium cut run cost from $29.0829 to $17.6930. These historical totals do not predict current prices or your workload.</p>
+<ol><li>Allow $2 to fix each failed task in either run. The second run needs three more fixes, costing $6 extra.</li><li>Allow another $0.50 to investigate each newly failed task. Exclude work already counted in the fix.</li><li>Net savings = $11.3899 − $6 − $0.50 × new failures. At 10 you save $0.3899. At 11 you spend $0.1101 more.</li></ol>
+<h2>Verify the bounds</h2><p>Even if all 195 passes were retained from the first run, at least 3 were lost. At most 30 could be lost because only 30 tasks failed in the second run. These scenarios have no assigned probabilities.</p>
+<p>In the <a href="https://github.com/szymonsheng2045/llm-switch-cost">repository</a>, run <code>python3 switch_cost.py --fix 2 --extra 0.50 --csv</code> and compare with <a href="https://github.com/szymonsheng2045/llm-switch-cost/blob/main/sensitivity.csv">all 28 rows</a>. The CLI defaults differ, so include both flags.</p>
+<p>To find actual regressions, match results by stable task ID and review critical cases. <a href="https://a2a-crucible.xyz/#compare">Compare two task-level files in A2A Crucible</a>.</p>
+<script>
+const slider=document.querySelector('#loss');
+function show(){
+ const n=Number(slider.value), diff=53899-5000*n;
+ document.querySelector('#net').textContent=(diff>0?'Save $':'Spend an extra $')+(Math.abs(diff)/10000).toFixed(4);
+ document.querySelector('#detail').textContent=n+' new failures · '+(n-3)+' recoveries · '+(198-n)+' passed twice · '+(30-n)+' failed twice';
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===slider.value)));
+}
+slider.addEventListener('input',show);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.textContent;show()});show();
+</script>
+
+<footer><b>MIT · No telemetry</b><a href="https://github.com/szymonsheng2045/llm-switch-cost/blob/main/LICENSE">License</a></footer>
+</main></body></html>

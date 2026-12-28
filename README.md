@@ -2,6 +2,8 @@
 
 **Between 3 and 30** on two archived Aider runs. Moving from high to medium reasoning effort saved $11.3899 in run costs over 225 tasks. Whether that covers the extra work depends on what you pay to fix a failure and what it costs to investigate a *new* failure.
 
+[Explore the 10-to-11 regression break-even point](https://szymonsheng2045.github.io/llm-switch-cost/)
+
 [Reproduce the fixed-cost example in your browser](https://a2a-crucible.xyz/llm-switch-cost/?utm_source=github&utm_medium=referral&utm_campaign=llm-switch-225&utm_content=readme) · [Inspect all 28 triage scenarios](sensitivity.csv) · [Check the upstream rows](https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml#L1715-L1775)
 
 ## Which tool fits my data?
