@@ -4,6 +4,15 @@
 
 [Reproduce the fixed-cost example in your browser](https://a2a-crucible.xyz/llm-switch-cost/?utm_source=github&utm_medium=referral&utm_campaign=llm-switch-225&utm_content=readme) · [Inspect all 28 triage scenarios](sensitivity.csv) · [Check the upstream rows](https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml#L1715-L1775)
 
+## Which tool fits my data?
+
+| What you have | What you can check |
+| --- | --- |
+| Two pass counts for the same tasks | The offline CLI below gives a range of possible regressions. Totals cannot identify the failed tasks. |
+| Two LLM eval CSVs with task IDs, costs and pass/fail labels | [A2A Crucible’s AI Model Cost Lab](https://a2a-crucible.xyz/?utm_source=github&utm_medium=referral&utm_campaign=llm-paired&utm_content=readme#compare) matches rows by ID in your browser and shows the cost after rework for free. |
+
+**Try a separate, simulated example.** Download the [current CSV](https://a2a-crucible.xyz/example-current.csv) and [candidate CSV](https://a2a-crucible.xyz/example-candidate.csv). Drop both into the browser tool. The 24 invoices are in different orders. Check INV-308 and INV-319. Both went from pass to fail. At $5 per fix and no extra investigation, $23.04 in fee savings falls to $13.04. INV-319 is critical, so hold the switch.
+
 ![Two possible pairings of the same 225 tasks show three or thirty newly failed cases](pairings.png)
 
 ## Would you ship the cheaper model?
