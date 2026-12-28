@@ -24,7 +24,10 @@ input{width:100%;accent-color:#bbf2d2} summary{cursor:pointer;padding:.7em 0;fon
 <ol><li>Allow $2 to fix each failed task in either run. The second run needs three more fixes, costing $6 extra.</li><li>Allow another $0.50 to investigate each newly failed task. Exclude work already counted in the fix.</li><li>Net savings = $11.3899 − $6 − $0.50 × new failures. At 10 you save $0.3899. At 11 you spend $0.1101 more.</li></ol>
 <h2>Verify the bounds</h2><p>Even if all 195 passes were retained from the first run, at least 3 were lost. At most 30 could be lost because only 30 tasks failed in the second run. These scenarios have no assigned probabilities.</p>
 <p>In the <a href="https://github.com/szymonsheng2045/llm-switch-cost">repository</a>, run <code>python3 switch_cost.py --fix 2 --extra 0.50 --csv</code> and compare with <a href="https://github.com/szymonsheng2045/llm-switch-cost/blob/main/sensitivity.csv">all 28 rows</a>. The CLI defaults differ, so include both flags.</p>
-<p>To find actual regressions, match results by stable task ID and review critical cases. <a href="https://a2a-crucible.xyz/#compare">Compare two task-level files in A2A Crucible</a>.</p>
+<h2>What if I have both CSVs?</h2>
+<p>Cost per pass divides spend by successful tasks. It cannot tell you how much a new failure costs to investigate. Pair the runs by task ID first.</p>
+<p>In a separate <a href="https://github.com/szymonsheng2045/llm-switch-cost/tree/v1.1.0/examples">24-task invoice example</a>, fees fall by $23.04. Two new failures at $5 per repair and $0.50 per investigation leave $12.04 saved. One is critical, so hold the switch.</p>
+<p><a href="https://github.com/szymonsheng2045/llm-switch-cost/tree/v1.1.0#compare-two-llm-eval-csvs-by-task-id">Run the check offline and cite the version</a> or <a href="https://a2a-crucible.xyz/#compare">compare two task-level files in A2A Crucible</a>.</p>
 <script>
 const slider=document.querySelector('#loss');
 function show(){

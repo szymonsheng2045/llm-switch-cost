@@ -10,10 +10,33 @@
 
 | What you have | What you can check |
 | --- | --- |
-| Two pass counts for the same tasks | The offline CLI below gives a range of possible regressions. Totals cannot identify the failed tasks. |
+| Two pass counts for the same tasks | The aggregate CLI below gives a range of possible regressions. Totals cannot identify the failed tasks. |
 | Two LLM eval CSVs with task IDs, costs and pass/fail labels | [A2A Crucible’s AI Model Cost Lab](https://a2a-crucible.xyz/?utm_source=github&utm_medium=referral&utm_campaign=llm-paired&utm_content=readme#compare) matches rows by ID in your browser and shows the cost after rework for free. |
 
 **Try a separate, simulated example.** Download the [current CSV](https://a2a-crucible.xyz/example-current.csv) and [candidate CSV](https://a2a-crucible.xyz/example-candidate.csv). Drop both into the browser tool. The 24 invoices are in different orders. Check INV-308 and INV-319. Both went from pass to fail. At $5 per fix and no extra investigation, $23.04 in fee savings falls to $13.04. INV-319 is critical, so hold the switch.
+
+## Compare two LLM eval CSVs by task ID
+
+Run the offline check with Python 3.9+ from the [v1.1.0 source](https://github.com/szymonsheng2045/llm-switch-cost/tree/v1.1.0). No installation or network access is needed after download.
+
+```sh
+python3 paired.py examples/current.csv examples/candidate.csv --fix 5 --extra 0.50
+```
+
+Compare with [the expected Markdown report](examples/result.md). The two regressions add $1 of investigation on top of $10 in extra repairs. That leaves $12.04 saved, but the candidate still fails a critical task. **Cost per pass cannot price that review.** The tool takes your labor estimates as inputs. It cannot measure them or judge a model's answers.
+
+- Export a UTF-8 CSV for each run with `task_id,cost,passed`. Use stable, case-sensitive IDs for the same tasks and grading rule. Row order can differ. Use 1 or 0 for pass and fail. Costs are unsigned USD decimals, up to 12 fractional digits. Include the cost of retries once.
+- Optionally include `group` and `critical` (1 or 0). A critical label on either side counts. Blank flags, duplicate or unmatched IDs and inconsistent nonempty groups stop the check. Leave out customer text and secrets.
+- Set `--fix` to the average repair cost for each failure in either run. Set `--extra` to extra investigation for each newly failing task. Do not count repair time twice. Recoveries reduce the repair bill, but cannot cancel a regression for triage.
+- For a GitHub Actions job that already has these files, send the table to the job summary:
+
+```sh
+python3 paired.py current.csv candidate.csv --fix 5 --extra 0.50 --guard >> "$GITHUB_STEP_SUMMARY"
+```
+
+Invalid inputs exit 2. With `--guard`, critical candidate failures or nonpositive net savings exit 1. Otherwise the command exits 0. A zero exit can still include regressions. Review them before rollout. Output omits row IDs, groups and links. Check whether aggregate costs are safe to publish.
+
+**Cite a run.** Record the [software version](CITATION.cff), task count, grading rule, two labor assumptions and result. Link to the version you used. Credit the upstream benchmark separately if applicable. The invoice fixture is synthetic and separate from the archived Aider study.
 
 ![Two possible pairings of the same 225 tasks show three or thirty newly failed cases](pairings.png)
 

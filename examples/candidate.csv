@@ -1,0 +1,25 @@
+task_id,cost,passed,group,critical
+INV-324,0.4,1,Totals,0
+INV-323,0.4,1,Totals,0
+INV-322,0.4,1,Totals,0
+INV-321,0.4,1,Totals,0
+INV-320,0.4,0,Totals,0
+INV-319,0.4,0,Totals,1
+INV-318,0.4,1,Totals,0
+INV-317,0.4,1,Totals,0
+INV-316,0.4,1,Totals,0
+INV-315,0.4,1,Totals,0
+INV-314,0.4,1,Totals,0
+INV-313,0.4,1,Totals,0
+INV-312,0.48,1,Line items,0
+INV-311,0.48,1,Line items,0
+INV-310,0.48,1,Line items,0
+INV-309,0.48,1,Line items,0
+INV-308,0.48,0,Line items,0
+INV-307,0.48,1,Line items,0
+INV-306,0.48,1,Line items,0
+INV-305,0.48,1,Line items,0
+INV-304,0.48,1,Line items,0
+INV-303,0.48,1,Line items,0
+INV-302,0.48,1,Line items,0
+INV-301,0.48,1,Line items,0

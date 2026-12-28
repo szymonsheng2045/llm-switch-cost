@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use the cost calculations, cite the software and report your repair and triage assumptions. Cite Aider separately for the original benchmark."
+type: software
+title: "llm-switch-cost: Paired LLM regressions and model switching costs"
+authors:
+  - name: "A2A Crucible contributors"
+version: "1.1.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/szymonsheng2045/llm-switch-cost"
+url: "https://szymonsheng2045.github.io/llm-switch-cost/"
